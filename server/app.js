@@ -1,5 +1,6 @@
 const express = require('express');
 const morgan = require('morgan');
+const cors = require('cors');
 const path = require('path');
 const { notFound, errorHandler } = require('./middlewares/error-handler');
 const productRoutes = require('./routes/product-routes');
@@ -9,6 +10,10 @@ const reportRoutes = require('./routes/report-routes');
 const app = express();
 
 app.use(morgan('dev'));
+
+// Bai 2.4 - CORS: chi FE o http://localhost:5173 duoc goi API.
+// origin dang mang: origin khong nam trong mang thi khong co header Access-Control-Allow-Origin.
+app.use(cors({ origin: ['http://localhost:5173'] }));
 
 app.use(express.json());
 

@@ -1,0 +1,46 @@
+da tao D:/Hermes/cache/scratch/be16/demo.png
+
+### 1. Upload anh: POST /products/<id 3>/image (co token, field image)
+{"_id":"000000000000000000000003","name":"Bìa hồ sơ","price":8000,"stock":30,"imageUrl":"/uploads/1796814457549-55459106.png"}
+
+### 2. Mo anh vua upload: GET /uploads/<ten file> (khong can token)
+imageUrl = /uploads/1796814457614-256463336.png
+HTTP/1.1 200 OK
+Content-Type: image/png
+Content-Length: 77
+
+### 3. CORS: Origin duoc phep http://localhost:5173
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: http://localhost:5173
+Vary: Origin
+
+### 4. CORS: Origin bi chan http://localhost:4000 (khong co header Access-Control-Allow-Origin)
+HTTP/1.1 200 OK
+
+### 5. Preflight: OPTIONS /products (Authorization + Content-Type)
+HTTP/1.1 204 No Content
+Access-Control-Allow-Origin: http://localhost:5173
+Access-Control-Allow-Methods: GET,HEAD,PUT,PATCH,POST,DELETE
+Access-Control-Allow-Headers: authorization,content-type
+
+### 6. Upload khong token -> 401
+status=401
+
+### 7. File .txt -> 400
+{"message":"Chỉ nhận ảnh png, jpg, gif, webp"}
+
+### 8. Anh 2MB -> 400
+{"message":"Ảnh tối đa 1MB"}
+
+### Server log (morgan)
+Đã nối MongoDB, database "express-kiet"
+Server đang chạy ở http://localhost:3000
+POST /products/000000000000000000000003/image 200 13.133 ms - 130
+POST /products/000000000000000000000003/image 200 5.075 ms - 131
+GET /uploads/1796814457614-256463336.png 200 1.900 ms - 77
+GET /products 200 3.055 ms - 926
+GET /products 200 1.632 ms - 926
+OPTIONS /products 204 0.170 ms - 0
+POST /products/000000000000000000000003/image 401 0.343 ms - 44
+POST /products/000000000000000000000003/image 400 1.080 ms - 52
+POST /products/000000000000000000000003/image 400 5.681 ms - 33

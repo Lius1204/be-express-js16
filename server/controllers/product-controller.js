@@ -1,3 +1,4 @@
+const fs = require('fs');
 const productRepository = require('../repositories/product-repository');
 
 function bodyError(body) {
@@ -109,4 +110,20 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { list, count, getById, create, update, changeStock, remove };
+// Multer da luu file va dat thong tin vao req.file truoc khi ham nay chay.
+// Controller moi biet product co ton tai hay khong, nen product khong co thi phai xoa file vua luu.
+async function uploadImage(req, res) {
+  if (!req.file) {
+    res.status(400).json({ message: 'Thiếu file ảnh trong field image' });
+    return;
+  }
+  const product = await productRepository.setImage(req.params.id, `/uploads/${req.file.filename}`);
+  if (!product) {
+    await fs.promises.unlink(req.file.path).catch(() => {});
+    res.status(404).json({ message: 'Không có product này' });
+    return;
+  }
+  res.json(product);
+}
+
+module.exports = { list, count, getById, create, update, changeStock, remove, uploadImage };

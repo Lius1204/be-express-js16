@@ -1,0 +1,26 @@
+Kiểm tra bài về nhà trên http://localhost:3000, database "express-kiet"
+
+FAIL  1. POST /products/<id 3>/image gửi ảnh PNG, có token: 200, imageUrl /uploads/..., DB lưu imageUrl
+      mong đợi 200, product "Bìa hồ sơ" có imageUrl bắt đầu bằng /uploads/, DB lưu cùng imageUrl; trong DB: undefined
+      nhận: 404 {"message":"Không tìm thấy route"}
+FAIL  2. GET imageUrl vừa nhận: trả đúng file đã gửi, Content-Type image/png
+      upload không trả imageUrl nên không mở ảnh được
+FAIL  3. POST ảnh 2MB: 400, JSON có message
+      mong đợi 400 và body JSON có message
+      nhận: 404 {"message":"Không tìm thấy route"}
+FAIL  4. POST file text thay vì ảnh: 400, JSON có message
+      mong đợi 400 và body JSON có message
+      nhận: 404 {"message":"Không tìm thấy route"}
+FAIL  5. POST ảnh không có token: 401
+      mong đợi status 401
+      nhận: 404 {"message":"Không tìm thấy route"}
+PASS  6. POST ảnh cho product <id 99> (không có): 404, không để lại file trong uploads/  -> 404
+FAIL  7. GET /products với Origin http://localhost:5173: có Access-Control-Allow-Origin http://localhost:5173
+      mong đợi 200 và Access-Control-Allow-Origin http://localhost:5173, nhận: null
+      nhận: 200 [{"_id":"000000000000000000000001","name":"Bút bi","price":5000,"stock":100},{"_id":"000000000000000000000002","name":"Vở kẻ ngang","price":12000,"stock":50},{"_id":"000000000000000000000003","name":"Bìa hồ sơ","price":8000,"stock":30},{"_id":"000000000000000000000004","name":"Thước kẻ","price":7000
+PASS  8. GET /products với Origin http://localhost:4000: không có Access-Control-Allow-Origin  -> 200
+FAIL  9. OPTIONS /products (preflight của POST có authorization, content-type): 204 và đủ header cho phép
+      mong đợi 204, Allow-Origin http://localhost:5173, Allow-Methods có POST, Allow-Headers có authorization và content-type
+      nhận: 200 Allow-Origin null, Allow-Methods (không có), Allow-Headers (không có)
+
+PASS 2, FAIL 7.
